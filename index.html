@@ -22,10 +22,29 @@
   <!-- Same, for the server that sends the font files -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Inter:wght@400;600;700&display=swap">
   <!-- Loads two fonts: Yeseva One for headings, Inter for body text -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <!-- Loads all the site's styles from one shared file -->
+  <!-- The block below is business info written for Google, not for people: it helps the bakery show up in Maps and search once this is its real site. Values come from its Google listing. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Angel's Grocery & Bakery",
+    "telephone": "+1-845-706-9208",
+    "address": { "@type": "PostalAddress", "streetAddress": "124 Wisner Ave", "addressLocality": "Newburgh", "addressRegion": "NY", "postalCode": "12550", "addressCountry": "US" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 41.5050866, "longitude": -74.0407317 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:30", "closes": "20:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "08:00", "closes": "20:00" }
+    ],
+    "servesCuisine": "Mexican",
+    "paymentAccepted": "Cash",
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": 4.6, "reviewCount": 67 }
+  }
+  </script>
+  <!-- End of the business info for Google -->
 </head>
-<body>
+<body class="angels">
   <!-- Body holds everything people see -->
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -223,8 +242,13 @@
             <!-- Where the quote came from -->
           </figure>
         </div>
-        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Angel%27s+Grocery+%26+Bakery+124+Wisner+Ave+Newburgh+NY">Read all reviews on Google</a>
-        <!-- Link to the full list of reviews -->
+        <div class="link-row">
+          <!-- Two review links side by side -->
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Angel%27s+Grocery+%26+Bakery+124+Wisner+Ave+Newburgh+NY">Read all reviews on Google</a>
+          <!-- Link to the full list of reviews -->
+          <a class="text-link" href="https://search.google.com/local/writereview?placeid=ChIJIyVuu_wt3YkRrZIIx6Minoc">Leave a review</a>
+          <!-- Opens Google's write-a-review box for the bakery -->
+        </div>
       </div>
     </section>
 
@@ -239,6 +263,8 @@
           <h2 id="visit-title">Come hungry.</h2>
           <!-- Section heading -->
           <address>124 Wisner Ave<br>Newburgh, NY 12550</address>
+          <!-- Street address -->
+          <p>Easy to reach from New Windsor, Balmville and the East End.</p>
           <!-- Street address -->
           <p><a class="phone" href="tel:+18457069208">845-706-9208</a></p>
           <!-- Phone number that starts a call -->
@@ -270,6 +296,14 @@
       </div>
     </section>
   </main>
+
+  <nav class="action-bar" aria-label="Quick actions">
+    <!-- Bar pinned to the bottom of phone screens -->
+    <a class="action-main" href="tel:+18457069208">Call the bakery</a>
+    <!-- Starts a phone call -->
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=124+Wisner+Ave+Newburgh+NY+12550">Directions</a>
+    <!-- Opens directions in Maps -->
+  </nav>
 
   <footer class="site-footer wrap">
     <!-- Small print at the bottom -->

@@ -164,3 +164,63 @@ h1, h2 { font-weight: 400; } /* Yeseva One has one weight, so no fake bold */
 
 /* ===== Phone headline fit ===== */
 @media (max-width: 480px) { .hero h1 { font-size: 2.3rem; } } /* Yeseva One runs wide, so the headline shrinks on phones and "Avenue." doesn't hit the edge */
+
+/* ===== Angel's own look: papel picado and a tray of conchas ===== */
+.angels { --rosa: #D6206E; --marigold: #F4A51C; --masa: #FBF1E3; --choco: #4A2A1A; --turquesa: #0E8C8C; background: var(--masa); } /* Mexican pink, marigold, warm masa, chocolate, turquoise */
+.angels h1, .angels h2 { letter-spacing: 0; } /* Yeseva reads best untightened */
+.angels h2 { color: var(--choco); } /* chocolate headings on masa */
+.angels .visit h2 { color: #fff; } /* white on the dark visit band */
+.angels .hero-shade { background: linear-gradient(90deg, rgba(74, 42, 26, 0.9) 0%, rgba(74, 42, 26, 0.55) 45%, rgba(74, 42, 26, 0.05) 75%), linear-gradient(0deg, rgba(74, 42, 26, 0.95) 0%, rgba(74, 42, 26, 0) 55%); } /* warm chocolate shade */
+.angels .site-header, .angels .visit { background-color: var(--choco); } /* chocolate header and visit band */
+.angels .eyebrow, .angels .fact-label { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--rosa); } /* plain pink labels */
+.angels .eyebrow-light { color: var(--marigold); } /* marigold labels on dark */
+.angels .logo span { color: var(--marigold); } /* marigold line under the name */
+
+/* Papel picado: a string of cut-paper flags under the header */
+.angels .flag-stripe { height: 34px; background: linear-gradient(90deg, var(--rosa) 0 20%, var(--marigold) 20% 40%, var(--turquesa) 40% 60%, #7A3FB8 60% 80%, #2FA84F 80% 100%); background-size: 300px 100%; clip-path: polygon(0 0, 100% 0, 100% 70%, 97.5% 100%, 95% 70%, 92.5% 100%, 90% 70%, 87.5% 100%, 85% 70%, 82.5% 100%, 80% 70%, 77.5% 100%, 75% 70%, 72.5% 100%, 70% 70%, 67.5% 100%, 65% 70%, 62.5% 100%, 60% 70%, 57.5% 100%, 55% 70%, 52.5% 100%, 50% 70%, 47.5% 100%, 45% 70%, 42.5% 100%, 40% 70%, 37.5% 100%, 35% 70%, 32.5% 100%, 30% 70%, 27.5% 100%, 25% 70%, 22.5% 100%, 20% 70%, 17.5% 100%, 15% 70%, 12.5% 100%, 10% 70%, 7.5% 100%, 5% 70%, 2.5% 100%, 0 70%); position: relative; } /* five-color flags with a zigzag cut along the bottom */
+.angels .flag-stripe::after { content: ""; position: absolute; inset: 6px 0 12px; background: radial-gradient(circle, var(--masa) 0 3px, transparent 3.5px) 0 0 / 15px 11px; opacity: 0.85; } /* the punched-out pattern in the paper */
+
+/* The menu sits on a bakery tray, each item marked with a little concha */
+.angels .prices { background-color: var(--masa); color: var(--choco); } /* light masa band */
+.angels .prices h2 { color: var(--choco); } /* chocolate heading */
+.angels .prices .eyebrow-light { color: var(--rosa); } /* pink label */
+.angels .prices-text { background: linear-gradient(160deg, #E7E3DD, #C9C4BD); border-radius: 18px; padding: 40px 36px; box-shadow: inset 0 0 0 6px #D9D4CC, inset 0 0 0 7px #ADA79F, 0 20px 40px rgba(74, 42, 26, 0.18); } /* a metal bakery tray with a raised rim */
+.angels .price-list li { position: relative; display: block; padding: 16px 0 16px 70px; border-bottom: 1px solid rgba(74, 42, 26, 0.15); } /* room for the concha */
+.angels .price-list li::before { content: ""; position: absolute; left: 4px; top: 14px; width: 50px; height: 46px; border-radius: 50% 50% 46% 46%; background: repeating-linear-gradient(45deg, transparent 0 7px, rgba(74, 42, 26, 0.22) 7px 8.5px), repeating-linear-gradient(-45deg, transparent 0 7px, rgba(74, 42, 26, 0.22) 7px 8.5px), var(--top); box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.08), 0 4px 0 #D9A462; } /* a concha: sugar top scored in a shell grid, sitting on its golden bread base */
+.angels .price-list li:nth-child(1) { --top: #F6B8C8; } /* pink concha */
+.angels .price-list li:nth-child(2) { --top: #F8D77A; } /* yellow concha */
+.angels .price-list li:nth-child(3) { --top: #FFF6E6; } /* vanilla, for tres leches */
+.angels .price-list li:nth-child(4) { --top: #F3EBDD; } /* coconut white */
+.angels .price-list li:nth-child(5) { --top: #8A5A3A; } /* chocolate concha */
+.angels .price-list li:nth-child(6) { --top: #D6206E; } /* rosa, for custom cakes */
+.angels .price-list .name { font-family: var(--head); font-size: 1.35rem; color: var(--choco); } /* item names in Yeseva */
+.angels .svc-desc, .angels .prices .price-note { color: #5E4636; } /* readable brown text */
+.angels .cut-img { border-radius: 50% 50% 18px 18px / 30% 30% 18px 18px; border: 8px solid #fff; box-shadow: 0 20px 40px rgba(74, 42, 26, 0.2); } /* domed like the top of a concha */
+
+/* Bright panels, pink buttons */
+.angels .service-card, .angels .fact, .angels .steps li, .angels .review { border: 0; box-shadow: none; border-radius: 14px; } /* plain panels */
+.angels .service-card { background: #fff; border-top: 6px solid var(--rosa); } /* pink edge */
+.angels .service-card:nth-child(2) { border-top-color: var(--marigold); } /* marigold */
+.angels .service-card:nth-child(3) { border-top-color: var(--turquesa); } /* turquoise */
+.angels .service-card:nth-child(4) { border-top-color: #7A3FB8; } /* purple, like the flags */
+.angels .service-card:hover { transform: none; } /* no hover lift */
+.angels .btn-primary { background: var(--rosa); box-shadow: none; } /* pink button */
+.angels .btn-primary:hover { background: #A8165A; } /* darker on hover */
+.angels .site-header .btn-primary { background: var(--marigold); color: var(--choco); } /* marigold header button */
+.angels .steps li::before { background: var(--turquesa); } /* turquoise number disc */
+.angels .review::before { color: #D98A00; } /* marigold stars */
+.angels .text-link { color: var(--rosa); } /* pink links */
+.angels .phone { color: var(--marigold); } /* marigold phone number on dark */
+.angels .link-row { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 28px; } /* review links side by side */
+.angels .link-row .text-link { margin-top: 0; } /* the row holds the space above */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .angels .action-bar { display: grid; grid-template-columns: 1.4fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; } /* two buttons pinned to the bottom */
+  .angels .action-bar a { padding: 16px 6px; text-align: center; font-weight: 700; text-decoration: none; color: #fff; background: var(--choco); } /* chocolate Directions */
+  .angels .action-bar .action-main { background: var(--rosa); } /* pink Call button */
+  .angels { padding-bottom: 60px; } /* room so the bar never covers the footer */
+  .angels .hero .btn-row { display: none; } /* the bottom bar already has these */
+  .angels .prices-text { padding: 32px 20px; } /* tighter tray on phones */
+}
