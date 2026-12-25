@@ -113,7 +113,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }        /* Shrikhand has one weight; 
   pointer-events: none;                            /* clicks pass through to the case... */
 }
 .stage-copy a, .stage-copy button { pointer-events: auto; } /* ...except on the buttons */
-.kicker { margin: 0 0 14px; color: var(--glass); font-weight: 600; letter-spacing: .08em; font-size: 14px; } /* small line on top */
+.kicker { max-width: 230px; margin: 0 0 14px; color: var(--glass); font-weight: 600; letter-spacing: .08em; font-size: 14px; } /* small line on top */
 .hero-title {                                      /* the big line */
   font: 400 clamp(44px, 6vw, 80px)/.98 var(--sign); /* huge sign lettering */
   color: var(--sugar);                             /* off-white */
@@ -136,7 +136,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }        /* Shrikhand has one weight; 
 .tray-title { margin: 0 0 8px; font: 400 22px var(--sign); } /* "Your charola" */
 .tray-list { list-style: none; margin: 0 0 12px; padding: 0; min-height: 28px; font-weight: 600; } /* the picks */
 .tray-list li { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed rgba(0,0,0,.2); } /* one line per kind */
-.tray-empty { color: #4f5559; font-weight: 400; } /* the empty message */
+.tray-empty { color: #34393c; font-weight: 400; } /* the empty message */
 .tray-clear { border: 0; background: none; padding: 0; color: var(--ink); text-decoration: underline; cursor: pointer; font: 600 14px var(--body); } /* small text button */
 
 .case-keys {                                       /* keyboard and screen reader buttons */
@@ -187,7 +187,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }        /* Shrikhand has one weight; 
 
 .cakes { background: var(--pink-deep); color: var(--sugar); padding: 72px 0; } /* deep pink band */
 .cakes-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; } /* text left, button right */
-.cakes p { max-width: 52ch; margin: 0; }           /* the explanation */
+.cakes p { max-width: 52ch; margin: 0; color: #2a0f16; font-weight: 600; }           /* the explanation */
 .cakes .section-title { margin-bottom: 12px; }     /* tighter here */
 
 .family { padding: 88px 0; }                       /* section spacing */
@@ -232,3 +232,9 @@ h1, h2, h3 { margin: 0; font-weight: 400; }        /* Shrikhand has one weight; 
   html { scroll-behavior: auto; }                  /* jump instead of glide */
   .btn { transition: none; }                       /* no button animation */
 }
+
+/* ---------- accessibility ---------- */
+:focus-visible { outline: 3px solid #111 !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #fff !important; } /* a two-tone ring, visible on light and dark */
+main:focus { outline: none !important; box-shadow: none !important; } /* the skip link lands here without boxing the page */
+html { scroll-padding-top: 6.5rem; }                          /* the sticky header never covers what has focus */
+@media (min-width: 821px) { .stage-copy { padding-bottom: 130px; } } /* room for the pastry buttons, so they never sit on top of the camera note */

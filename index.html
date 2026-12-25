@@ -10,9 +10,9 @@
   <!-- Makes the page fit phone screens -->
   <meta name="robots" content="noindex, nofollow">
   <!-- Keeps this concept out of Google so it never competes with the real bakery -->
-  <title>Angel's Grocery &amp; Bakery: Website Concept by Guerz</title>
+  <title>Angel's Grocery &amp; Bakery | Mexican Bakery in Newburgh, NY (concept by Guerz)</title>
   <!-- Text on the browser tab -->
-  <meta name="description" content="A concept site for Angel's Grocery & Bakery on Wisner Ave in Newburgh, NY: pan dulce in a glass case you can look into, by Guerz.">
+  <meta name="description" content="Conchas, tres leches and cakes at Angel's Grocery &amp; Bakery, 124 Wisner Ave, Newburgh, NY. Open every day. Cash only. Call 845-706-9208.">
   <!-- Short summary for link previews -->
   <meta name="theme-color" content="#24130d">
   <!-- Tints the phone browser bar the same cocoa brown as the case -->
@@ -22,12 +22,37 @@
   <!-- Same, for the server that sends the font files -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Instrument+Sans:wght@400;600;700&display=swap">
   <!-- Shrikhand: hand-painted sign lettering, like a rótulo over a shop. Instrument Sans: everything else -->
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=20261225c">
   <!-- All the site's styles, in one file -->
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
   </script>
   <!-- Tells the browser where to load three.js (the 3D library) from when the script asks for "three" -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Angel's Grocery & Bakery",
+    "description": "Conchas, tres leches and cakes at Angel's Grocery & Bakery, 124 Wisner Ave, Newburgh, NY. Open every day. Cash only. Call 845-706-9208.", "image": "https://angels.guerz.lol/images/og.jpg", "url": "https://angels.guerz.lol/",
+    "telephone": "+1-845-706-9208",
+    "servesCuisine": "Mexican",
+    "paymentAccepted": "Cash",
+    "address": { "@type": "PostalAddress", "streetAddress": "124 Wisner Ave", "addressLocality": "Newburgh", "addressRegion": "NY", "postalCode": "12550", "addressCountry": "US" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:30", "closes": "20:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "08:00", "closes": "20:00" }
+    ]
+  }
+  </script> <!-- facts for Google Search and Maps -->
+  <link rel="canonical" href="https://angels.guerz.lol/">                          <!-- the one true address of this page -->
+  <meta property="og:type" content="website">                  <!-- link previews: what this is -->
+  <meta property="og:title" content="Angel's Grocery &amp; Bakery | Mexican Bakery in Newburgh, NY (concept by Guerz)"> <!-- link previews: headline -->
+  <meta property="og:description" content="Conchas, tres leches and cakes at Angel's Grocery &amp; Bakery, 124 Wisner Ave, Newburgh, NY. Open every day. Cash only. Call 845-706-9208."> <!-- link previews: blurb -->
+  <meta property="og:url" content="https://angels.guerz.lol/">                     <!-- link previews: address -->
+  <meta property="og:locale" content="en_US">                  <!-- link previews: language -->
+  <meta property="og:image" content="https://angels.guerz.lol/images/og.jpg"> <!-- link previews: picture -->
+  <meta property="og:image:alt" content="Pan dulce in a glass bakery case"> <!-- and its description -->
+  <meta name="twitter:card" content="summary_large_image">     <!-- big picture on X -->
 </head>
 <body>
   <!-- Body holds everything people see -->
@@ -35,7 +60,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <!-- Hidden link that shows up on keyboard focus, to jump past the menu -->
 
-  <p class="concept-banner">Concept site by <a href="https://guerz.lol">Guerz</a>. Not Angel's official site. Every pastry here is drawn in code, not photographed.</p>
+  <aside aria-label="About this concept"><p class="concept-banner">Concept site by <a href="https://guerz.lol">Guerz</a>. Not Angel's official site. Every pastry here is drawn in code, not photographed.</p></aside>
   <!-- Honest label so nobody mistakes this for the bakery's own site -->
 
   <header class="site-header">
@@ -57,7 +82,7 @@
     <!-- One tap calls the bakery -->
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- Main content; the skip link lands here -->
 
     <section class="stage" id="top" aria-labelledby="hero-title">
@@ -240,9 +265,9 @@
     <!-- Credits and where the facts came from -->
   </footer>
 
-  <video id="cam" playsinline muted hidden></video>
+  <video id="cam" playsinline muted hidden aria-hidden="true" tabindex="-1"></video>
   <!-- Invisible video element the camera feeds into; it's never shown or saved -->
-  <script type="module" src="js/case.js?v=3"></script>
+  <script type="module" src="js/case.js?v=20261225c"></script>
   <!-- The 3D case, the head tracking and the tray -->
 </body>
 </html>

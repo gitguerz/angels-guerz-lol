@@ -340,18 +340,23 @@ canvas.addEventListener('click', e => {                          // tapping the 
 canvas.style.cursor = 'pointer';                                 // hand cursor over the case
 
 // ---------- the animation loop ----------
+let lastMove = performance.now();                                    // when the visitor last did anything
+for (const ev of ['pointermove', 'pointerdown', 'keydown', 'scroll']) addEventListener(ev, () => { lastMove = performance.now(); }, { passive: true }); // any sign of life
+const resting = () => reduceMotion || performance.now() - lastMove > 4500;  // background motion stops by itself within 5 seconds, or right away with reduced motion
+let idleT = 0;                                                   // the case's own clock, stops when nobody's around
 const clock = new THREE.Clock();                                 // keeps time between frames
 function frame() {                                               // runs every frame (about 60 times a second)
   const dt = Math.min(clock.getDelta(), 0.05);                   // seconds since the last frame, capped after a pause
   const t = clock.elapsedTime;                                   // total seconds running
+  if (!resting()) idleT += dt;                                   // tick only while someone's here
   readHead();                                                    // update the target from the camera, if it's on
   const ease = reduceMotion ? 1 : 1 - Math.pow(0.0015, dt);      // how quickly the eye catches up (instant with reduced motion)
   eye.x += (target.x * 1.1 - eye.x) * ease;                      // slide the eye left and right
   eye.y += (0.55 + target.y * 0.7 - eye.y) * ease;               // slide it up and down; resting a little high, so you look down into the case
   updateProjection();                                            // re-aim the window
   pastries.forEach((p, i) => {                                   // animate each pastry
-    if (!reduceMotion) p.obj.rotation.y += dt * 0.12;            // a slow turn, like a display stand (rotation order keeps the concha tipped toward you)
-    let lift = reduceMotion ? 0 : Math.sin(t * 1.4 + i) * 0.012; // a tiny breathing float
+    if (!resting()) p.obj.rotation.y += dt * 0.12;            // a slow turn, like a display stand (rotation order keeps the concha tipped toward you)
+    let lift = reduceMotion ? 0 : Math.sin(idleT * 1.4 + i) * 0.012; // a tiny breathing float
     if (p.hop > 0) {                                             // if it was just picked
       p.hop = Math.max(0, p.hop - dt * 2.2);                     // count the hop down
       lift += Math.sin((1 - p.hop) * Math.PI) * 0.35;            // up and back down in an arc
